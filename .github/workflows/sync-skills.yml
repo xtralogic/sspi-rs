@@ -27,7 +27,7 @@ jobs:
         with:
           fetch-depth: 0
           ref: ${{ github.event.repository.default_branch }}
-          token: ${{ secrets.DEVOLUTIONSBOT_WRITE_TOKEN }}
+          token: ${{ secrets.DEVOLUTIONSBOT_WRITE_TOKEN || github.token }}
 
       - name: Synchronize configured skills
         id: synchronize
@@ -37,7 +37,7 @@ jobs:
         if: steps.synchronize.outputs.changed != 'true'
         shell: bash
         env:
-          GH_TOKEN: ${{ secrets.DEVOLUTIONSBOT_WRITE_TOKEN }}
+          GH_TOKEN: ${{ secrets.DEVOLUTIONSBOT_WRITE_TOKEN || github.token }}
           SYNCHRONIZATION_BRANCH: automation/sync-shared-skills
         run: |
           set -euo pipefail
@@ -59,7 +59,7 @@ jobs:
         shell: bash
         env:
           BASE_BRANCH: ${{ github.event.repository.default_branch }}
-          GH_TOKEN: ${{ secrets.DEVOLUTIONSBOT_WRITE_TOKEN }}
+          GH_TOKEN: ${{ secrets.DEVOLUTIONSBOT_WRITE_TOKEN || github.token }}
           PULL_REQUEST_BODY: |
             Synchronizes configured shared skills from their upstream repositories.
           PULL_REQUEST_TITLE: 'chore(agents): sync shared skills'
